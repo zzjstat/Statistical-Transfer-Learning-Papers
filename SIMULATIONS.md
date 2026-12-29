@@ -24,7 +24,15 @@ fits <- cbind(Lasso = beta.lasso, TransLasso = beta.prop, RIW = beta_RIW_TL,
 print(colSums((fits - beta0)^2))
 ```
 
-Each number is the squared Euclidean error of one coefficient estimate. A single run checks the setup. For a comparison, repeat with independent seeds and report paired differences in error with their Monte Carlo standard errors.
+One run with seed 2026 · 单次运行结果（随机种子 2026）
+
+| Lasso | Trans-Lasso | RIW-TL | RIW-TL-U | Adaptive RIW-TL |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.17301 | 0.21668 | 0.03127 | 0.05925 | 0.06030 |
+
+R 4.4.2 · ncvreg 3.14.3 · mvtnorm 1.3.2 · glmnet 4.1.8 · ks 1.14.3 · bayesdistreg 0.1.0
+
+Each number is the squared Euclidean error for one fitted coefficient vector. A single run checks the setup. For a comparison, repeat with independent seeds and report paired differences in error with their Monte Carlo standard errors.
 
 输出的每个数是一次模拟中回归系数的平方误差。单次运行只用于检查程序。要比较方法，可以在每次重复中用相同数据拟合所有方法，记录两种方法的平方误差之差，最后报告这些差值的均值和蒙特卡洛标准误。
 
